@@ -11,7 +11,7 @@ Until the PCIe code/configs are merged, the only floor is set by the `default_fl
 > systemctl kill -s HUP phosphor-fan-control@0
 
 * Verify the zones.json config file was reloaded successfully
-> journalctl -u phosphor-fan-control@0 -n 5 --no-pager
+> journalctl -u phosphor-fan-control@0 -n 10 --no-pager
 
 # After BMC reboot or AC cycle
 
