@@ -24,7 +24,7 @@ The patched fan control application must be re-applied in an overlay and the JSO
 > mount | grep 'overlay on /usr/bin' | sed -e 's/.*upperdir=\(.*\),.*/\1/'
 
 * Copy `phosphor-fan-control` and `fanctl` to the upperdir directory given by the command above
-> cp phosphor-fan-control `mount | grep 'overlay on /usr/bin' | sed -e 's/.*upperdir=\(.*\),.*/\1/'`
+> cp phosphor-fan-control `mount | grep 'overlay on /usr/bin' | sed -e 's/.*upperdir=\(.*\),.*/\1/'`  
 > cp fanctl `mount | grep 'overlay on /usr/bin' | sed -e 's/.*upperdir=\(.*\),.*/\1/'`
 
 * Copy JSON config files to `/etc/phosphor-fan-presence/control/`
