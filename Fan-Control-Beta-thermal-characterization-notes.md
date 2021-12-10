@@ -15,15 +15,21 @@ Until the PCIe code/configs are merged, the only floor is set by the `default_fl
 
 # After BMC reboot or AC cycle
 
-The patched fan control application must be re-applied in an overlay. In addition the latest `fanctl` tool can also be patched in the same overlay.
+The patched fan control application must be re-applied in an overlay and the JSON config files need to be placed in the override directory(/etc/phosphor-fan-presence/control/). In addition the latest `fanctl` tool can also be patched in the same overlay.
 
-* Use `overlay` tool to add an overlay over /usr/bin
+* Use `overlay` tool to add an overlay over /usr/bin (Assumes no current overlay over `/usr/bin` exists)
 > ./overlay add /usr/bin
 
-* Find the temporary upperdir created as the overlay location
+* (OPTIONAL) Find the temporary upperdir created as the overlay location to put `phosphor-fan-control` and `fanctl` in
 > mount | grep 'overlay on /usr/bin' | sed -e 's/.*upperdir=\(.*\),.*/\1/'
 
 * Copy `phosphor-fan-control` and `fanctl` to the upperdir directory given by the command above
+> cp phosphor-fan-control `mount | grep 'overlay on /usr/bin' | sed -e 's/.*upperdir=\(.*\),.*/\1/'`
+> cp fanctl `mount | grep 'overlay on /usr/bin' | sed -e 's/.*upperdir=\(.*\),.*/\1/'`
+
+* Copy JSON config files to `/etc/phosphor-fan-presence/control/`
+> mkdir -p /etc/phosphor-fan-presence/control
+> cp *.json /etc/phosphor-fan-presence/control/
 
 * Restart the fan control service
 > systemctl restart phosphor-fan-control@0
