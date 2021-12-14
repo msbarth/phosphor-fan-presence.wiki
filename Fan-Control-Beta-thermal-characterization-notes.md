@@ -33,7 +33,7 @@ For t-control low adjustments, look for the action name "set_net_decrease_target
 
 Determining the group name for the sensors you'd like to adjust t-control on should be easily determined by inspecting the actions associated with the t-control adjustments you'd like to make and finding the related group of sensors in the group name per action. Let me know if you have any questions on how to adjust these to any of the supported sensors.
 
-* Edit the patched events.json**(Any updates to this file must be provided to me for them to get upstreamed and into build for p10bmc systems.)**
+* Edit the patched events.json **(Any updates to this file must be provided to me for them to get upstreamed and into build for p10bmc systems.)**
 ```
 > vi /home/root/fan_control_beta/events.json
 ```
