@@ -2,7 +2,7 @@
 
 Until the PCIe code/configs are merged, the only floor is set by the `default_floor` attribute in the zones.json file. Updating this value and SIGHUP'ing the fan control service will pick up the new floor used for fans to be able to decrease in speed down to.
 
-* Edit the patched zones.json
+* Edit the patched zones.json **(Any updates to this file must be provided to me for them to get upstreamed and into build for p10bmc systems.)**
 ```
 > vi /home/root/fan_control_beta/zones.json
 ```
@@ -15,13 +15,43 @@ Until the PCIe code/configs are merged, the only floor is set by the `default_fl
 ```
 > systemctl kill -s HUP phosphor-fan-control@0
 ```
-
 * Verify the zones.json config file was reloaded successfully
 ```
 > journalctl -u phosphor-fan-control@0 -n 10 --no-pager
 ...
 Dec 14 00:09:28 rainier phosphor-fan-control[4088]: Loading configuration from /etc/phosphor-fan-presence/control/zones.json
 Dec 14 00:09:28 rainier phosphor-fan-control[4088]: Configuration(zones.json) loaded successfully
+...
+```
+
+# To alter t-control values
+Any adjustments to the t-control states and/or their corresponding deltas per degree must be done within the events.json. Within the events.json there is an event call "Fan control timer loop" where every 2s all the OCC and NVMe temperatures are read and fan target adjustments are calculated/requested. What you're looking for within this event is to make any adjustments to the `state` or `delta` entries under the associated actions.
+
+For t-control high adjustments, look for the action name "set_net_increase_target" with the group name of the sensors you'd like to change their t-control high trigger point(`state`) or the amount of RPM change per degree above that trigger point(`delta`).
+
+For t-control low adjustments, look for the action name "set_net_decrease_target" with the group name of the sensors you'd like to change their t-control low trigger point(`state`) or the amount of RPM change per degree below that trigger point(`delta`).
+
+Determining the group name for the sensors you'd like to adjust t-control on should be easily determined by inspecting the actions associated with the t-control adjustments you'd like to make and finding the related group of sensors in the group name per action. Let me know if you have any questions on how to adjust these to any of the supported sensors.
+
+* Edit the patched events.json**(Any updates to this file must be provided to me for them to get upstreamed and into build for p10bmc systems.)**
+```
+> vi /home/root/fan_control_beta/events.json
+```
+* Add/update t-control `state` or `delta` values then save and exit vi
+* Copy updated events.json to override config location
+```
+> cp /home/root/fan_control_beta/events.json /etc/phosphor-fan-presence/control/
+```
+* SIGHUP the fan control service to pick up the updated t-control adjustments
+```
+> systemctl kill -s HUP phosphor-fan-control@0
+```
+* Verify the events.json config file was reloaded successfully
+```
+> journalctl -u phosphor-fan-control@0 -n 10 --no-pager
+...
+Dec 14 00:09:28 rainier phosphor-fan-control[4088]: Loading configuration from /etc/phosphor-fan-presence/control/events.json
+Dec 14 00:09:28 rainier phosphor-fan-control[4088]: Configuration(eventss.json) loaded successfully
 ...
 ```
 
