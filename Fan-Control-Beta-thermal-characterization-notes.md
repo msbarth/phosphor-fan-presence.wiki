@@ -51,7 +51,7 @@ Determining the group name for the sensors you'd like to adjust t-control on sho
 > journalctl -u phosphor-fan-control@0 -n 10 --no-pager
 ...
 Dec 14 00:09:28 rainier phosphor-fan-control[4088]: Loading configuration from /etc/phosphor-fan-presence/control/events.json
-Dec 14 00:09:28 rainier phosphor-fan-control[4088]: Configuration(eventss.json) loaded successfully
+Dec 14 00:09:28 rainier phosphor-fan-control[4088]: Configuration(events.json) loaded successfully
 ...
 ```
 
