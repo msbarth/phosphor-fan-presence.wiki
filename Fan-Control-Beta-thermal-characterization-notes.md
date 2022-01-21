@@ -59,14 +59,14 @@ Dec 14 00:09:28 rainier phosphor-fan-control[4088]: Configuration(events.json) l
 
 The patched fan control application must be re-applied in an overlay and the JSON config files need to be placed in the override directory(/etc/phosphor-fan-presence/control/) if no other updates were done to those override JSON config files. In addition the latest `fanctl` tool can also be patched in the same overlay.
 
+* Determine if the necessary overlay already exists to put `phosphor-fan-control` and `fanctl` in (If nothing is returned, proceed with adding the overlay, otherwise skip to copying `phosphor-fan-control` and `fanctl` to the upperdir overlay mount)
+```
+> mount | grep 'overlay on /usr/bin' | sed -e 's/.*upperdir=\(.*\),.*/\1/'
+```
+
 * Use `overlay` tool to add an overlay over /usr/bin (Assumes no current overlay over `/usr/bin` exists)
 ```
 > /home/root/fan_control_beta/overlay add /usr/bin
-```
-
-* (OPTIONAL) Find the temporary upperdir created as the overlay location to put `phosphor-fan-control` and `fanctl` in
-```
-> mount | grep 'overlay on /usr/bin' | sed -e 's/.*upperdir=\(.*\),.*/\1/'
 ```
 
 * Copy `phosphor-fan-control` and `fanctl` to the upperdir directory given by the command above
